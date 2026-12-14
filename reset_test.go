@@ -1,6 +1,7 @@
 package client_test
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -31,7 +32,7 @@ func (s *ClientSuite) TestResetGetSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	reset, err := robotClient.ResetGet(testServerID)
+	reset, err := robotClient.ResetGet(context.Background(), testServerID)
 	c.Assert(err, IsNil)
 	c.Assert(reset.ServerNumber, Equals, testServerID)
 	c.Assert(len(reset.Type), Equals, 3)
@@ -50,7 +51,7 @@ func (s *ClientSuite) TestResetGetInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ResetGet(testServerID)
+	_, err := robotClient.ResetGet(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -63,7 +64,7 @@ func (s *ClientSuite) TestResetGetServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ResetGet(testServerID)
+	_, err := robotClient.ResetGet(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -97,7 +98,7 @@ func (s *ClientSuite) TestResetSetSuccess(c *C) {
 		Type: models.ResetTypeHardware,
 	}
 
-	reset, err := robotClient.ResetSet(testServerID, input)
+	reset, err := robotClient.ResetSet(context.Background(), testServerID, input)
 	c.Assert(err, IsNil)
 	c.Assert(reset.ServerNumber, Equals, testServerID)
 	c.Assert(reset.Type, Equals, "hw")
@@ -127,7 +128,7 @@ func (s *ClientSuite) TestResetSetInvalidResponse(c *C) {
 		Type: models.ResetTypeHardware,
 	}
 
-	_, err := robotClient.ResetSet(testServerID, input)
+	_, err := robotClient.ResetSet(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -144,6 +145,6 @@ func (s *ClientSuite) TestResetSetServerError(c *C) {
 		Type: models.ResetTypeHardware,
 	}
 
-	_, err := robotClient.ResetSet(testServerID, input)
+	_, err := robotClient.ResetSet(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }

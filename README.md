@@ -17,16 +17,21 @@ Contributions and feature requests are very welcome!
 package main
 
 import (
+    "context"
     "fmt"
     "log"
+    "time"
 
     client "github.com/syself/hrobot-go"
 )
 
 func main() {
-    robotClient := client.NewBasicAuthClient("user", "pass")
+    robotClient := client.NewClient("user", "pass", client.WithTimeout(10*time.Second))
 
-    servers, err := robotClient.ServerGetList()
+    ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+    defer cancel()
+
+    servers, err := robotClient.ServerGetList(ctx)
     if err != nil {
         log.Fatalf("error while retrieving server list: %s\n", err)
     }
@@ -35,8 +40,27 @@ func main() {
 }
 ```
 
-If you want to add instrumentation (for example to debug why you hit rate-limits of the Hetzner API)
-you can use `NewBasicAuthClientWithCustomHttpClient()` to use your own httpClient.
+Every method that calls the webservice takes a `context.Context` as its first argument. The call
+stops when the context ends.
+
+`NewClient` takes these options:
+
+| Option | Default | What it sets |
+|---|---|---|
+| `WithBaseURL(url)` | `https://robot-ws.your-server.de` | the address of the webservice, for example a test server |
+| `WithHTTPClient(c)` | a new `http.Client` | the HTTP client, for example with your own transport for instrumentation |
+| `WithTimeout(d)` | no limit | the time limit of one call |
+| `WithUserAgent(ua)` | `hrobot-client/<version>` | the User-Agent header |
+
+Each client keeps its own settings, so several clients with different logins and addresses can be
+used in one program.
+
+### Upgrade from v0.2
+
+Version 0.3 adds a `context.Context` as the first argument to every method that calls the
+webservice, for example `ServerGetList(ctx)` instead of `ServerGetList()`. `NewBasicAuthClient`
+and `NewBasicAuthClientWithCustomHttpClient` still work and are the same as `NewClient` with the
+matching options.
 
 ## Releasing
 

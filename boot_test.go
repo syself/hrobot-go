@@ -1,6 +1,7 @@
 package client_test
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -32,7 +33,7 @@ func (s *ClientSuite) TestBootRescueGetInactiveSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	rescue, err := robotClient.BootRescueGet(testServerID)
+	rescue, err := robotClient.BootRescueGet(context.Background(), testServerID)
 	c.Assert(err, IsNil)
 	c.Assert(rescue.ServerNumber, Equals, testServerID)
 }
@@ -50,7 +51,7 @@ func (s *ClientSuite) TestBootRescueGetGetInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.BootRescueGet(testServerID)
+	_, err := robotClient.BootRescueGet(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -63,7 +64,7 @@ func (s *ClientSuite) TestBootRescueGetServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.BootRescueGet(testServerID)
+	_, err := robotClient.BootRescueGet(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -86,7 +87,7 @@ func (s *ClientSuite) TestBootRescueGetActiveSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	rescue, err := robotClient.BootRescueGet(testServerID)
+	rescue, err := robotClient.BootRescueGet(context.Background(), testServerID)
 	c.Assert(err, IsNil)
 	c.Assert(rescue.ServerNumber, Equals, testServerID)
 }
@@ -110,7 +111,7 @@ func (s *ClientSuite) TestBootRescueDeleteSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	rescue, err := robotClient.BootRescueDelete(testServerID)
+	rescue, err := robotClient.BootRescueDelete(context.Background(), testServerID)
 	c.Assert(err, IsNil)
 	c.Assert(rescue.ServerNumber, Equals, testServerID)
 }
@@ -146,7 +147,7 @@ func (s *ClientSuite) TestBootRescueSetSuccess(c *C) {
 		Arch: 64,
 	}
 
-	rescue, err := robotClient.BootRescueSet(testServerID, input)
+	rescue, err := robotClient.BootRescueSet(context.Background(), testServerID, input)
 	c.Assert(err, IsNil)
 	c.Assert(rescue.ServerNumber, Equals, testServerID)
 	c.Assert(len(rescue.AuthorizedKey), Equals, 0)
@@ -184,7 +185,7 @@ func (s *ClientSuite) TestBootRescueSetWithKeySuccess(c *C) {
 		AuthorizedKey: "fi:ng:er:pr:in:t0:00:00:00:00:00:00:00:00:00:00",
 	}
 
-	rescue, err := robotClient.BootRescueSet(testServerID, input)
+	rescue, err := robotClient.BootRescueSet(context.Background(), testServerID, input)
 	c.Assert(err, IsNil)
 	c.Assert(len(rescue.AuthorizedKey), Equals, 1)
 	c.Assert(rescue.AuthorizedKey[0].Key.Fingerprint, Equals, "fi:ng:er:pr:in:t0:00:00:00:00:00:00:00:00:00:00")
@@ -215,7 +216,7 @@ func (s *ClientSuite) TestBootRescueSetInvalidResponse(c *C) {
 		Arch: 64,
 	}
 
-	_, err := robotClient.BootRescueSet(testServerID, input)
+	_, err := robotClient.BootRescueSet(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -233,7 +234,7 @@ func (s *ClientSuite) TestBootRescueSetServerError(c *C) {
 		Arch: 64,
 	}
 
-	_, err := robotClient.BootRescueSet(testServerID, input)
+	_, err := robotClient.BootRescueSet(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -256,7 +257,7 @@ func (s *ClientSuite) TestBootLinuxGetInactiveSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	linux, err := robotClient.BootLinuxGet(testServerID)
+	linux, err := robotClient.BootLinuxGet(context.Background(), testServerID)
 	c.Assert(err, IsNil)
 	c.Assert(linux.ServerNumber, Equals, testServerID)
 }
@@ -274,7 +275,7 @@ func (s *ClientSuite) TestBootLinuxGetGetInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.BootLinuxGet(testServerID)
+	_, err := robotClient.BootLinuxGet(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -287,7 +288,7 @@ func (s *ClientSuite) TestBootLinuxGetServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.BootLinuxGet(testServerID)
+	_, err := robotClient.BootLinuxGet(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -310,7 +311,7 @@ func (s *ClientSuite) TestBootLinuxDeleteSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	linux, err := robotClient.BootLinuxDelete(testServerID)
+	linux, err := robotClient.BootLinuxDelete(context.Background(), testServerID)
 	c.Assert(err, IsNil)
 	c.Assert(linux.ServerNumber, Equals, testServerID)
 }
@@ -347,7 +348,7 @@ func (s *ClientSuite) TestBootLinuxSetSuccess(c *C) {
 		Lang: "en",
 	}
 
-	linux, err := robotClient.BootLinuxSet(testServerID, input)
+	linux, err := robotClient.BootLinuxSet(context.Background(), testServerID, input)
 	c.Assert(err, IsNil)
 	c.Assert(linux.ServerNumber, Equals, testServerID)
 	c.Assert(len(linux.AuthorizedKey), Equals, 0)
@@ -386,7 +387,7 @@ func (s *ClientSuite) TestBootLinuxSetWithKeySuccess(c *C) {
 		AuthorizedKey: "fi:ng:er:pr:in:t0:00:00:00:00:00:00:00:00:00:00",
 	}
 
-	linux, err := robotClient.BootLinuxSet(testServerID, input)
+	linux, err := robotClient.BootLinuxSet(context.Background(), testServerID, input)
 	c.Assert(err, IsNil)
 	c.Assert(len(linux.AuthorizedKey), Equals, 1)
 	c.Assert(linux.AuthorizedKey[0].Key.Fingerprint, Equals, "fi:ng:er:pr:in:t0:00:00:00:00:00:00:00:00:00:00")
@@ -417,7 +418,7 @@ func (s *ClientSuite) TestBootLinuxSetInvalidResponse(c *C) {
 		Arch: 32,
 		Lang: "en",
 	}
-	_, err := robotClient.BootLinuxSet(testServerID, input)
+	_, err := robotClient.BootLinuxSet(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -436,6 +437,6 @@ func (s *ClientSuite) TestBootLinuxSetServerError(c *C) {
 		Lang: "en",
 	}
 
-	_, err := robotClient.BootLinuxSet(testServerID, input)
+	_, err := robotClient.BootLinuxSet(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }
