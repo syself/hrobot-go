@@ -1,6 +1,7 @@
 package client_test
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -31,7 +32,7 @@ func (s *ClientSuite) TestKeyListSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	keys, err := robotClient.KeyGetList()
+	keys, err := robotClient.KeyGetList(context.Background())
 	c.Assert(err, IsNil)
 	c.Assert(len(keys), Equals, 2)
 }
@@ -49,7 +50,7 @@ func (s *ClientSuite) TestKeyListInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.KeyGetList()
+	_, err := robotClient.KeyGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }
 
@@ -62,7 +63,7 @@ func (s *ClientSuite) TestKeyListServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.KeyGetList()
+	_, err := robotClient.KeyGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }
 
@@ -97,7 +98,7 @@ func (s *ClientSuite) TestKeySetSuccess(c *C) {
 		Data: "ssh-rsa AAAAB3NzaC1yc+...",
 	}
 
-	linux, err := robotClient.KeySet(input)
+	linux, err := robotClient.KeySet(context.Background(), input)
 	c.Assert(err, IsNil)
 	c.Assert(linux.Name, Equals, "NewKey")
 	c.Assert(linux.Data, Equals, "ssh-rsa AAAAB3NzaC1yc+...")

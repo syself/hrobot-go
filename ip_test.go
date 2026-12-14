@@ -1,6 +1,7 @@
 package client_test
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -30,7 +31,7 @@ func (s *ClientSuite) TestIPListSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	ips, err := robotClient.IPGetList()
+	ips, err := robotClient.IPGetList(context.Background())
 	c.Assert(err, IsNil)
 	c.Assert(len(ips), Equals, 2)
 	c.Assert(ips[0].IP, Equals, testIP)
@@ -52,7 +53,7 @@ func (s *ClientSuite) TestIPListInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.IPGetList()
+	_, err := robotClient.IPGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }
 
@@ -65,6 +66,6 @@ func (s *ClientSuite) TestIPListServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.IPGetList()
+	_, err := robotClient.IPGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }

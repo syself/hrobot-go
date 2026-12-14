@@ -1,6 +1,7 @@
 package client_test
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -31,7 +32,7 @@ func (s *ClientSuite) TestServerGetListSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	servers, err := robotClient.ServerGetList()
+	servers, err := robotClient.ServerGetList(context.Background())
 	c.Assert(err, IsNil)
 	c.Assert(len(servers), Equals, 2)
 	c.Assert(servers[0].ServerNumber, Equals, testServerID)
@@ -51,7 +52,7 @@ func (s *ClientSuite) TestServerGetListInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerGetList()
+	_, err := robotClient.ServerGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }
 
@@ -64,7 +65,7 @@ func (s *ClientSuite) TestServerGetListServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerGetList()
+	_, err := robotClient.ServerGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }
 
@@ -87,7 +88,7 @@ func (s *ClientSuite) TestServerGetSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	server, err := robotClient.ServerGet(testServerID)
+	server, err := robotClient.ServerGet(context.Background(), testServerID)
 	c.Assert(err, IsNil)
 	c.Assert(server.ServerNumber, Equals, testServerID)
 }
@@ -105,7 +106,7 @@ func (s *ClientSuite) TestServerGetInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerGet(testServerID)
+	_, err := robotClient.ServerGet(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -118,7 +119,7 @@ func (s *ClientSuite) TestServerGetServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerGet(testServerID)
+	_, err := robotClient.ServerGet(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -141,7 +142,7 @@ func (s *ClientSuite) TestServerGetNotFound(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerGet(testServerID)
+	_, err := robotClient.ServerGet(context.Background(), testServerID)
 	c.Assert(err, NotNil)
 }
 
@@ -175,7 +176,7 @@ func (s *ClientSuite) TestServerSetNameSuccess(c *C) {
 		Name: "mongodb-prod-px62-nvme-hetzner-nbg1-dc1-123456",
 	}
 
-	server, err := robotClient.ServerSetName(testServerID, input)
+	server, err := robotClient.ServerSetName(context.Background(), testServerID, input)
 	c.Assert(err, IsNil)
 	c.Assert(server.ServerNumber, Equals, testServerID)
 }
@@ -204,7 +205,7 @@ func (s *ClientSuite) TestServerSetNameInvalidResponse(c *C) {
 		Name: "mongodb-prod-px62-nvme-hetzner-nbg1-dc1-123456",
 	}
 
-	_, err := robotClient.ServerSetName(testServerID, input)
+	_, err := robotClient.ServerSetName(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -221,7 +222,7 @@ func (s *ClientSuite) TestServerSetNameServerError(c *C) {
 		Name: "mongodb-prod-px62-nvme-hetzner-nbg1-dc1-123456",
 	}
 
-	_, err := robotClient.ServerSetName(testServerID, input)
+	_, err := robotClient.ServerSetName(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -244,7 +245,7 @@ func (s *ClientSuite) TestServerReverseSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	cancellation, err := robotClient.ServerReverse(testServerID)
+	cancellation, err := robotClient.ServerReverse(context.Background(), testServerID)
 	c.Assert(err, IsNil)
 	c.Assert(cancellation.ServerNumber, Equals, testServerID)
 	c.Assert(cancellation.CancellationDate, Equals, "2014-04-15")
@@ -263,7 +264,7 @@ func (s *ClientSuite) TestServerReverseInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerReverse(testServerID)
+	_, err := robotClient.ServerReverse(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -276,6 +277,6 @@ func (s *ClientSuite) TestServerReverseServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerReverse(testServerID)
+	_, err := robotClient.ServerReverse(context.Background(), testServerID)
 	c.Assert(err, Not(IsNil))
 }

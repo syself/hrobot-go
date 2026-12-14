@@ -1,6 +1,7 @@
 package client_test
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -50,7 +51,7 @@ func (s *ClientSuite) TestSetDefaultUserAgent(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerGetList()
+	_, err := robotClient.ServerGetList(context.Background())
 	c.Assert(err, IsNil)
 }
 
@@ -78,7 +79,7 @@ func (s *ClientSuite) TestSetCustomUserAgent(c *C) {
 	robotClient.SetUserAgent(expectedUserAgent)
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.ServerGetList()
+	_, err := robotClient.ServerGetList(context.Background())
 	c.Assert(err, IsNil)
 }
 
@@ -86,7 +87,7 @@ func (s *ClientSuite) TestGetInvalidURL(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL("http://Not a valid URL")
 
-	_, err := robotClient.ServerGetList()
+	_, err := robotClient.ServerGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }
 
@@ -98,7 +99,7 @@ func (s *ClientSuite) TestPostInvalidURL(c *C) {
 		Name: "server-name-123456",
 	}
 
-	_, err := robotClient.ServerSetName(testServerID, input)
+	_, err := robotClient.ServerSetName(context.Background(), testServerID, input)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -106,6 +107,6 @@ func (s *ClientSuite) TestGetNonExistentURL(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL("http://DoesNotExist.nl2go")
 
-	_, err := robotClient.ServerGetList()
+	_, err := robotClient.ServerGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }

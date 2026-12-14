@@ -1,6 +1,7 @@
 package client_test
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -30,7 +31,7 @@ func (s *ClientSuite) TestFailoverGetListSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	failoverList, err := robotClient.FailoverGetList()
+	failoverList, err := robotClient.FailoverGetList(context.Background())
 	c.Assert(err, IsNil)
 	c.Assert(len(failoverList), Equals, 1)
 	c.Assert(failoverList[0].IP, Equals, testIP)
@@ -49,7 +50,7 @@ func (s *ClientSuite) TestFailoverGetListInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.FailoverGetList()
+	_, err := robotClient.FailoverGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }
 
@@ -62,7 +63,7 @@ func (s *ClientSuite) TestFailoverGetListServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.FailoverGetList()
+	_, err := robotClient.FailoverGetList(context.Background())
 	c.Assert(err, Not(IsNil))
 }
 
@@ -85,7 +86,7 @@ func (s *ClientSuite) TestFailoverGetSuccess(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	failover, err := robotClient.FailoverGet(testIP)
+	failover, err := robotClient.FailoverGet(context.Background(), testIP)
 	c.Assert(err, IsNil)
 	c.Assert(failover.IP, Equals, testIP)
 }
@@ -103,7 +104,7 @@ func (s *ClientSuite) TestFailoverGetInvalidResponse(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.FailoverGet(testIP)
+	_, err := robotClient.FailoverGet(context.Background(), testIP)
 	c.Assert(err, Not(IsNil))
 }
 
@@ -116,6 +117,6 @@ func (s *ClientSuite) TestFailoverGetServerError(c *C) {
 	robotClient := client.NewBasicAuthClient("user", "pass")
 	robotClient.SetBaseURL(ts.URL)
 
-	_, err := robotClient.FailoverGet(testIP)
+	_, err := robotClient.FailoverGet(context.Background(), testIP)
 	c.Assert(err, Not(IsNil))
 }
